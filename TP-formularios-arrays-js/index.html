@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TP Formularios, Arrays y LocalStorage</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="tp-app">
+    <header class="tp-header">
+      <div>
+        <p class="tp-label">TP JavaScript</p>
+        <h1>Formularios dinámicos, arrays y localStorage</h1>
+      </div>
+      <div class="header-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-pressed="false">
+          <span class="theme-icon">Tema</span>
+          <span id="themeToggleText">Modo oscuro</span>
+        </button>
+        <p id="estadoGeneral" class="tp-state" aria-live="polite">Esperando carga de datos</p>
+      </div>
+    </header>
+
+    <nav class="tp-nav" aria-label="Navegación de puntos">
+      <a href="http://localhost:3020">Punto 1</a>
+      <a href="http://localhost:3021">Punto 2</a>
+      <a href="http://localhost:3022">Punto 3</a>
+    </nav>
+
+    <section class="tp-grid">
+      <article class="tp-card" data-point="1">
+        <div class="card-heading">
+          <span>1</span>
+          <div>
+            <h2>Carga dinámica de usuarios</h2>
+            <p>Demuestra las 3 formas de lectura de formularios en JavaScript.</p>
+          </div>
+        </div>
+
+        <form id="formUsuario" class="row g-3" novalidate>
+          <div class="col-12 col-md-4">
+            <label for="usuarioNombre" class="form-label">Nombre</label>
+            <input id="usuarioNombre" name="nombre" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="usuarioApellido" class="form-label">Apellido</label>
+            <input id="usuarioApellido" name="apellido" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="usuarioNacimiento" class="form-label">Fecha nacimiento</label>
+            <input id="usuarioNacimiento" name="nacimiento" type="date" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Cargar usuario</button>
+          </div>
+        </form>
+
+        <div id="mensajeUsuario" class="message-box" aria-live="polite"></div>
+
+        <div class="proof-grid">
+          <div><strong>getElementById:</strong> <span id="lecturaUno">sin datos</span></div>
+          <div><strong>form.elements:</strong> <span id="lecturaDos">sin datos</span></div>
+          <div><strong>FormData:</strong> <span id="lecturaTres">sin datos</span></div>
+        </div>
+
+        <div class="table-responsive result-box">
+          <table class="table table-sm align-middle mb-0">
+            <thead>
+              <tr>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Nacimiento</th>
+                <th>Edad calculada</th>
+              </tr>
+            </thead>
+            <tbody id="tablaUsuarios">
+              <tr>
+                <td colspan="4" class="empty-row">Todavía no hay usuarios cargados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="tp-card" data-point="2">
+        <div class="card-heading">
+          <span>2</span>
+          <div>
+            <h2>Inventario de herramientas</h2>
+            <p>8 campos guardados en un array con distintos métodos.</p>
+          </div>
+        </div>
+
+        <form id="formHerramienta" class="row g-3" novalidate>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaNombre" class="form-label">Herramienta</label>
+            <select id="herramientaNombre" name="nombre" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="Martillo">Martillo</option>
+              <option value="Taladro">Taladro</option>
+              <option value="Destornillador">Destornillador</option>
+              <option value="Llave francesa">Llave francesa</option>
+              <option value="Sierra">Sierra</option>
+              <option value="Pinza">Pinza</option>
+              <option value="Amoladora">Amoladora</option>
+              <option value="Metro">Metro</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaCategoria" class="form-label">Categoría</label>
+            <select id="herramientaCategoria" name="categoria" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="Manual">Manual</option>
+              <option value="Eléctrica">Eléctrica</option>
+              <option value="Medición">Medición</option>
+              <option value="Corte">Corte</option>
+              <option value="Sujeción">Sujeción</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaMarca" class="form-label">Marca</label>
+            <select id="herramientaMarca" name="marca" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="Stanley">Stanley</option>
+              <option value="Bosch">Bosch</option>
+              <option value="Makita">Makita</option>
+              <option value="Tramontina">Tramontina</option>
+              <option value="Black+Decker">Black+Decker</option>
+              <option value="Genérica">Genérica</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaCantidad" class="form-label">Cantidad</label>
+            <input id="herramientaCantidad" name="cantidad" type="text" inputmode="numeric" pattern="[0-9]*" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaPrecio" class="form-label">Precio estimado final</label>
+            <input id="herramientaPrecio" name="precio" type="text" class="form-control calculated-price" readonly>
+            <small class="price-note">Estimado en ARS con referencias de Mercado Libre Argentina.</small>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaProveedor" class="form-label">Proveedor</label>
+            <input id="herramientaProveedor" name="proveedor" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaCodigo" class="form-label">Código</label>
+            <input id="herramientaCodigo" name="codigo" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-xl-3">
+            <label for="herramientaUbicacion" class="form-label">Ubicación</label>
+            <input id="herramientaUbicacion" name="ubicacion" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6">
+            <label for="metodoGuardado" class="form-label">Método de almacenaje</label>
+            <select id="metodoGuardado" name="metodo" class="form-select">
+              <option value="push">push(): agrega al final</option>
+              <option value="unshift">unshift(): agrega al inicio</option>
+              <option value="splice">splice(): inserta en posición 1</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-6 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Guardar herramienta</button>
+          </div>
+        </form>
+
+        <div id="mensajeHerramienta" class="message-box" aria-live="polite"></div>
+        <div id="listaHerramientas" class="item-grid result-box">
+          <p class="empty-box">Todavía no hay herramientas cargadas.</p>
+        </div>
+      </article>
+
+      <article class="tp-card tp-card-wide" data-point="3">
+        <div class="card-heading">
+          <span>3</span>
+          <div>
+            <h2>Almacén de personas</h2>
+            <p>Validación dinámica, localStorage y listado de nombres completos.</p>
+          </div>
+        </div>
+
+        <form id="formPersona" class="row g-3" novalidate>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaNombre" class="form-label">Nombre</label>
+            <input id="personaNombre" name="nombre" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaApellido" class="form-label">Apellido</label>
+            <input id="personaApellido" name="apellido" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaNacimiento" class="form-label">Fecha nacimiento</label>
+            <input id="personaNacimiento" name="nacimiento" type="date" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaSexo" class="form-label">Sexo</label>
+            <select id="personaSexo" name="sexo" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="Masculino">Masculino</option>
+              <option value="Femenino">Femenino</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaDocumento" class="form-label">Documento</label>
+            <input id="personaDocumento" name="documento" type="text" inputmode="numeric" pattern="[0-9]*" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaEstadoCivil" class="form-label">Estado civil</label>
+            <select id="personaEstadoCivil" name="estadoCivil" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="Soltero/a">Soltero/a</option>
+              <option value="Casado/a">Casado/a</option>
+              <option value="Divorciado/a">Divorciado/a</option>
+              <option value="Viudo/a">Viudo/a</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaNacionalidad" class="form-label">Nacionalidad</label>
+            <input id="personaNacionalidad" name="nacionalidad" type="text" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaTelefono" class="form-label">Teléfono</label>
+            <input id="personaTelefono" name="telefono" type="tel" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaMail" class="form-label">Mail</label>
+            <input id="personaMail" name="mail" type="email" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <label for="personaTieneHijos" class="form-label">Hijos</label>
+            <select id="personaTieneHijos" name="tieneHijos" class="form-select">
+              <option value="">Seleccionar</option>
+              <option value="No">No</option>
+              <option value="Si">Sí</option>
+            </select>
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3 d-none" id="grupoCantidadHijos">
+            <label for="personaCantidadHijos" class="form-label">Cantidad</label>
+            <input id="personaCantidadHijos" name="cantidadHijos" type="text" inputmode="numeric" pattern="[0-9]*" class="form-control">
+            <div class="invalid-feedback"></div>
+          </div>
+          <div class="col-12">
+            <button type="submit" class="btn btn-primary">Guardar persona</button>
+          </div>
+        </form>
+
+        <div id="mensajePersona" class="message-box" aria-live="polite"></div>
+
+        <div class="row g-3 result-box">
+          <div class="col-12 col-lg-4">
+            <div class="name-box">
+              <h3>Nombres completos almacenados</h3>
+              <ul id="listaPersonas" class="list-group list-group-flush">
+                <li class="list-group-item empty-row">Todavía no hay personas.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-12 col-lg-8">
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th>Persona</th>
+                    <th>Edad</th>
+                    <th>Documento</th>
+                    <th>Mail</th>
+                    <th>Hijos</th>
+                  </tr>
+                </thead>
+                <tbody id="tablaPersonas">
+                  <tr>
+                    <td colspan="5" class="empty-row">Sin registros guardados.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
